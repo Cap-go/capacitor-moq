@@ -1,0 +1,9 @@
+android/src/main/kotlin/app/capgo/moq/moqkit/ contains code vendored from
+software-mansion-labs/moq-kit (https://github.com/software-mansion-labs/moq-kit),
+commit 4f4a70643e079d7f246c41971d9eaeaacf437008, Copyright 2026 Software Mansion,
+licensed under the Apache License, Version 2.0:
+https://www.apache.org/licenses/LICENSE-2.0
+
+Changes by Capgo: package renamed to app.capgo.moq.moqkit, subscribe/playback,
+screen capture and multi-camera sources removed, CameraCapture extended with
+camera id selection, zoom, torch and target frame rate.

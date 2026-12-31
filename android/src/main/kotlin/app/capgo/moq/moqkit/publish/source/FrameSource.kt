@@ -1,0 +1,53 @@
+/*
+ * Vendored from software-mansion-labs/moq-kit (Apache-2.0), commit 4f4a706.
+ * See android/NOTICE.
+ */
+package app.capgo.moq.moqkit.publish.source
+
+import android.view.Surface
+
+/**
+ * Advanced extension point for custom video capture sources.
+ *
+ * Most apps should use [CameraCapture], [MultiCameraCapture], or [ScreenCapture]. Implement
+ * this interface only when the app needs to feed frames from its own rendering or capture
+ * pipeline.
+ */
+interface VideoFrameSource {
+    /**
+     * Connects the source to the encoder input surface.
+     *
+     * [app.capgo.moq.moqkit.publish.Publisher] calls this when a video track starts.
+     */
+    fun attachEncoderSurface(surface: Surface)
+
+    /**
+     * Disconnects the encoder surface.
+     *
+     * [app.capgo.moq.moqkit.publish.Publisher] calls this when a video track stops.
+     */
+    fun detachEncoderSurface()
+
+    /**
+     * Sets an optional preview surface for local display.
+     *
+     * Pass `null` to clear the preview.
+     */
+    fun setPreviewSurface(surface: Surface?)
+}
+
+/**
+ * Advanced extension point for custom audio capture sources.
+ *
+ * Most apps should use [MicrophoneCapture]. Implement this interface only when the app
+ * needs to publish PCM samples from another source.
+ */
+interface AudioFrameSource {
+    /**
+     * Callback that receives PCM 16-bit audio samples.
+     *
+     * [app.capgo.moq.moqkit.publish.Publisher] sets this when an audio track starts and
+     * clears it when the track stops. The timestamp is in microseconds.
+     */
+    var onPcmData: ((data: ByteArray, size: Int, timestampUs: Long) -> Unit)?
+}

@@ -1,0 +1,101 @@
+ext {
+    junitVersion = rootProject.hasProperty('junitVersion') ? rootProject.ext.junitVersion : '4.13.2'
+    androidxAppCompatVersion = rootProject.hasProperty('androidxAppCompatVersion') ? rootProject.ext.androidxAppCompatVersion : '1.8.0'
+    androidxJunitVersion = rootProject.hasProperty('androidxJunitVersion') ? rootProject.ext.androidxJunitVersion : '1.3.0'
+    androidxEspressoCoreVersion = rootProject.hasProperty('androidxEspressoCoreVersion') ? rootProject.ext.androidxEspressoCoreVersion : '3.7.0'
+    androidxCoreVersion = rootProject.hasProperty('androidxCoreVersion') ? rootProject.ext.androidxCoreVersion : '1.19.1'
+    moqVersion = rootProject.hasProperty('moqVersion') ? rootProject.ext.moqVersion : '0.22.1'
+    cameraxVersion = rootProject.hasProperty('cameraxVersion') ? rootProject.ext.cameraxVersion : '1.4.2'
+}
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.4.1'
+    }
+}
+
+apply plugin: 'com.android.library'
+
+// dev.moq (the moq-dev/moq Kotlin bindings) is published on maven.moq.dev, not Maven Central.
+// Register it for every project so the app module can resolve the transitive dependency
+// without manual changes to the app's build files.
+def moqMaven = { RepositoryHandler handler ->
+    if (!handler.findByName('moqDev')) {
+        handler.maven {
+            name = 'moqDev'
+            url = 'https://maven.moq.dev'
+            content { includeGroup 'dev.moq' }
+        }
+    }
+}
+rootProject.allprojects { p -> moqMaven(p.repositories) }
+try {
+    if (gradle.settings.dependencyResolutionManagement != null) {
+        moqMaven(gradle.settings.dependencyResolutionManagement.repositories)
+    }
+} catch (ignored) {
+    // Older Gradle setups without settings access: allprojects registration above is enough.
+}
+
+android {
+    namespace = "app.capgo.moq"
+    compileSdk = rootProject.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 37
+    defaultConfig {
+        consumerProguardFiles "proguard-rules.pro"
+        minSdkVersion rootProject.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 26
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    lint {
+        abortOnError = false
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+}
+
+kotlin {
+    jvmToolchain(21)
+    compilerOptions {
+        // dev.moq 0.22 is built with Kotlin 2.5. Let older Kotlin compilers used by
+        // Capacitor apps read its metadata so apps do not need a Kotlin upgrade.
+        freeCompilerArgs.add('-Xskip-metadata-version-check')
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+    maven {
+        name = 'moqDev'
+        url = 'https://maven.moq.dev'
+        content { includeGroup 'dev.moq' }
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation project(':capacitor-android')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.core:core:$androidxCoreVersion"
+    implementation "dev.moq:moq:$moqVersion"
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
+    implementation "androidx.lifecycle:lifecycle-common:2.9.4"
+    implementation "androidx.lifecycle:lifecycle-runtime:2.9.4"
+    implementation "androidx.camera:camera-core:$cameraxVersion"
+    implementation "androidx.camera:camera-camera2:$cameraxVersion"
+    implementation "androidx.camera:camera-lifecycle:$cameraxVersion"
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}

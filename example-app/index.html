@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="viewport-fit=cover, width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-tap-highlight" content="no" />
+    <title>@capgo/capacitor-moq</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>@capgo/capacitor-moq</h1>
+      <p class="lead">Publish camera and microphone to a Media over QUIC relay.</p>
+
+      <label for="relay-url">Relay URL</label>
+      <input id="relay-url" type="url" value="https://cdn.moq.dev/anon" />
+
+      <label for="path">Broadcast path</label>
+      <input id="path" type="text" value="capgo-demo/cam-1" />
+
+      <label for="camera">Camera</label>
+      <select id="camera"></select>
+
+      <label for="zoom">Zoom <span id="zoom-value">1.0x</span></label>
+      <input id="zoom" type="range" min="0.5" max="5" step="0.1" value="1" />
+
+      <div id="preview" class="preview"></div>
+
+      <div class="actions">
+        <button id="permissions">Permissions</button>
+        <button id="toggle-preview">Preview</button>
+        <button id="start">Go live</button>
+        <button id="stop">Stop</button>
+        <button id="mute">Mute</button>
+        <button id="stats">Stats</button>
+      </div>
+
+      <pre id="plugin-output">Press a button to run an action.</pre>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
