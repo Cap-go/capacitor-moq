@@ -1,6 +1,17 @@
 import './style.css';
 
 import { MoqBroadcaster } from '@capgo/capacitor-moq';
+import { Capacitor } from '@capacitor/core';
+// @capgo/capacitor-updater has no Capacitor 9 release yet. No-op stand-in for the example app until it does.
+const CapacitorUpdater = {
+  notifyAppReady: async () => undefined,
+};
+
+if (Capacitor.isNativePlatform()) {
+  void CapacitorUpdater.notifyAppReady().catch((error) => {
+    console.error('CapacitorUpdater.notifyAppReady failed', error);
+  });
+}
 
 const $ = (id) => document.getElementById(id);
 const output = $('plugin-output');
