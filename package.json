@@ -1,6 +1,6 @@
 {
   "name": "@capgo/capacitor-moq",
-  "version": "9.0.0",
+  "version": "9.1.0",
   "description": "Native Media over QUIC (MoQ) broadcaster for Capacitor: camera and microphone capture, hardware encoding and MoQ publishing on iOS and Android.",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
