@@ -84,11 +84,7 @@ iOS pauses the camera when the app leaves the foreground (Apple restriction, exc
 
 ### Android
 
-Nothing to add: the plugin manifest declares `INTERNET`, `CAMERA`, `RECORD_AUDIO`, `FOREGROUND_SERVICE_CAMERA`, `FOREGROUND_SERVICE_MICROPHONE`, `WAKE_LOCK` and the foreground service. The Gradle file registers `https://maven.moq.dev` (where `dev.moq` is published) for the app automatically. If your app uses `dependencyResolutionManagement` with `RepositoriesMode.FAIL_ON_PROJECT_REPOS`, add it yourself:
-
-```groovy
-maven { url 'https://maven.moq.dev'; content { includeGroup 'dev.moq' } }
-```
+Nothing to add: the plugin manifest declares `INTERNET`, `CAMERA`, `RECORD_AUDIO`, `FOREGROUND_SERVICE_CAMERA`, `FOREGROUND_SERVICE_MICROPHONE`, `WAKE_LOCK` and the foreground service. The Gradle file registers `https://maven.moq.dev` (where `dev.moq` is published) for the app automatically. Like other Capacitor plugins it declares project repositories, so apps that set `RepositoriesMode.FAIL_ON_PROJECT_REPOS` are not supported; keep the Capacitor default repository mode.
 
 On Android 13+ request `POST_NOTIFICATIONS` if you want the live notification to be visible.
 
